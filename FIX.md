@@ -34,6 +34,10 @@ Tested with MongoDB 8.0. `npm run seed`, server start and login were also checke
 4. `npm start`
 5. `npm test`
 
-## Known limitation
+## Changes for Vercel deployment
 
-If `JWT_SECRET` is not set, the app falls back to a default secret in `src/config.js`. Always set it in `.env`.
+- `src/middleware/db.js` (new): connects to MongoDB on the first `/api` request.
+- `src/config.js`: in production the app refuses to start without `JWT_SECRET`.
+- `src/seed.js`: the admin password can be set with `SEED_ADMIN_PASSWORD`.
+
+On Vercel, set `MONGODB_URI` (Atlas), `JWT_SECRET` and `JWT_EXPIRES_IN` under Environment Variables. The `.env` file is not uploaded to GitHub.

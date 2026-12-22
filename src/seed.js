@@ -9,9 +9,11 @@ async function run() {
   await mongoose.connect(config.mongoUri);
   await Promise.all([User.deleteMany({}), ServiceRequest.deleteMany({})]);
 
+  // Set SEED_ADMIN_PASSWORD for a public deployment, because the default is in the README.
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'Admin@123';
   const hash = (pw) => bcrypt.hash(pw, 10);
   const [admin, ali, sara] = await User.create([
-    { name: 'Campus Admin', email: 'admin@campus.edu', password: await hash('Admin@123'), role: 'admin' },
+    { name: 'Campus Admin', email: 'admin@campus.edu', password: await hash(adminPassword), role: 'admin' },
     { name: 'Ali Raza', email: 'ali@campus.edu', password: await hash('Student@123') },
     { name: 'Sara Khan', email: 'sara@campus.edu', password: await hash('Student@123') },
   ]);
@@ -26,7 +28,7 @@ async function run() {
   ]);
 
   console.log('Seeded. Accounts:');
-  console.log(`  admin  ${admin.email} / Admin@123`);
+  console.log(`  admin  ${admin.email} (password: SEED_ADMIN_PASSWORD, or the README default)`);
   console.log('  student ali@campus.edu / Student@123');
   console.log('  student sara@campus.edu / Student@123');
   await mongoose.disconnect();

@@ -1,5 +1,10 @@
 require('dotenv').config();
 
+// Never run a deployed app with the public default secret.
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set in production');
+}
+
 module.exports = {
   port: process.env.PORT || 3000,
   mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/smart_campus',
