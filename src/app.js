@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const config = require('./config');
@@ -8,6 +9,8 @@ const app = express();
 
 app.use(cors({ origin: config.corsOrigins }));
 app.use(express.json());
+// Frontend. Locally Express serves it; on Vercel the public/ folder is served automatically.
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api', connectDb);

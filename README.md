@@ -104,3 +104,12 @@ tests/                   Jest + Supertest
 
 Keep file names, routes and response shapes as they are. Your submission may be checked automatically,
 so changing them can break the checks.
+
+## Frontend
+
+`public/` holds a plain HTML, CSS and JavaScript client with no build step. Run `npm start` and open
+http://localhost:3000. Students register, log in and manage their own requests. Administrators also
+assign requests, move them to the next status and see unresolved counts.
+
+`public/app.js` repeats the categories and statuses from `src/utils/`, so change both together.
+The login token is kept in `localStorage`.

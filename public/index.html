@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Campus Service Requests</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><h1>Smart Campus</h1><div id="who" hidden><span id="name"></span> <button id="logout">Logout</button></div></header>
+  <main>
+    <p id="msg" role="alert"></p>
+    <form id="auth" class="card">
+      <h2 id="authTitle">Login</h2>
+      <input name="name" placeholder="Full name" hidden>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password (6+ characters)" required>
+      <button>Continue</button>
+      <button type="button" id="toggle" class="link">New student? Register</button>
+    </form>
+    <section id="app" hidden>
+      <div id="stats" class="card" hidden></div>
+      <form id="editor" class="card">
+        <h2 id="editorTitle">New request</h2>
+        <select name="category"></select>
+        <select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+        <textarea name="description" placeholder="Describe the problem" minlength="5" maxlength="1000" required></textarea>
+        <button>Save</button>
+        <button type="button" id="cancel" class="link" hidden>Cancel edit</button>
+      </form>
+      <div class="row">
+        <select id="fStatus"><option value="">All statuses</option></select>
+        <select id="fCategory"><option value="">All categories</option></select>
+      </div>
+      <div id="list"></div>
+      <div class="row"><button id="prev">Previous</button><span id="pageInfo"></span><button id="next">Next</button></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

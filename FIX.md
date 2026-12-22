@@ -41,3 +41,9 @@ Tested with MongoDB 8.0. `npm run seed`, server start and login were also checke
 - `src/seed.js`: the admin password can be set with `SEED_ADMIN_PASSWORD`.
 
 On Vercel, set `MONGODB_URI` (Atlas), `JWT_SECRET` and `JWT_EXPIRES_IN` under Environment Variables. The `.env` file is not uploaded to GitHub.
+
+## Frontend added
+
+`public/` contains the web client (login, register, request list with filters and pages, create, edit, delete, admin assign, status change and statistics). It is served by the same app, so one deployment covers both.
+
+Checked in Chromium: register, create, edit, delete, admin assign, status change, reload with a saved session and a 380px wide screen. This check found one bug (the form stayed in Register mode after logout), which is fixed.
