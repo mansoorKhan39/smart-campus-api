@@ -12,6 +12,9 @@ app.use(express.json());
 // Frontend. Locally Express serves it; on Vercel the public/ folder is served automatically.
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
+// Vercel ignores express.static, so send the home page to the file its CDN serves.
+app.get('/', (req, res) => res.redirect('/index.html'));
+
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api', connectDb);
 app.use('/api/auth', require('./routes/auth'));
